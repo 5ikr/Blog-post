@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Post</title>
+    <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+
+    <%- include("partials/navBar.ejs") %>
+
+    <main class="page-card form-page">
+        <h1 class="page-heading">Edit Your Post</h1>
+        <form action="/update/<%= post.id %>" method="POST" class="clean-form">
+            <div class="form-group">
+                <label for="title">Title</label>
+                <input id="title" type="text" name="Title" value="<%= post.title %>" required />
+            </div>
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea id="description" name="Description" rows="3" required><%= post.description %></textarea>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input id="email" type="email" name="Email_id" value="<%= post.emailId %>" />
+            </div>
+            <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="Message" rows="5"><%= post.message %></textarea>
+            </div>
+            <button class="btn btn-primary" type="submit">Update Post</button>
+        </form>
+    </main>
+</body>
+</html>

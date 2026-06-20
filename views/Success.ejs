@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Success</title>
+    <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+
+    <%- include("partials/navBar.ejs") %>
+
+    <main class="page-card form-page success-card">
+        <h1 class="page-heading">Success!</h1>
+        <p class="success-text">Your post was submitted successfully. You can review it in the post list below.</p>
+        <form action="/viewPost" method="post" class="clean-form">
+            <button class="btn btn-primary" type="submit">View Posts</button>
+        </form>
+    </main>
+</body>
+</html>

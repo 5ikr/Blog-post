@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Post</title>
+    <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+    <main class="page-card form-page">
+        <h1 class="page-heading">Delete Post</h1>
+        <p class="warning">This action cannot be undone. Please verify the post details below before confirming.</p>
+
+        <div class="readonly-block">
+            <div class="form-group">
+                <label>Title</label>
+                <p class="readonly-field"><%= post.title %></p>
+            </div>
+            <div class="form-group">
+                <label>Description</label>
+                <p class="readonly-field"><%= post.description %></p>
+            </div>
+        </div>
+
+        <form action="/confirmDeletion/<%= post.id %>" method="POST" class="clean-form">
+            <button class="btn btn-danger" type="submit">Delete Post</button>
+        </form>
+    </main>
+</body>
+</html>

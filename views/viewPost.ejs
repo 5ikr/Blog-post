@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ViewPost</title>
+    <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>        
+
+    <%- include("partials/navBar.ejs") %>
+
+        <% if (typeof postArray !== 'undefined' && postArray.length > 0) { %>
+        
+        <% postArray.forEach(post => { %>
+            <% const message = post.message || ""; %>
+            <div class="card" data-title="<%= post.title %>" data-description="<%= post.description %>" data-email="<%= post.emailId %>" data-message="<%= message.replace(/\"/g, '&quot;') %>">
+                <div class="content">
+                <h2><%= post.title %></h2>
+                <p><%= post.description %></p>
+                
+                <% if(post.emailId) { %>
+                    <small>Submitted by: <%= post.emailId %></small>
+                <% } %>
+
+                <p class="message message-preview">
+                    <%= message.length > 180 ? message.substring(0, 180) + '...' : message %>
+                </p>
+                <% if (message.length > 180) { %>
+                    <button class="previewBtn" type="button">Read full post</button>
+                <% } %>
+                    </div>
+                <% if(post) { %>
+
+                    <% console.log("ok"); %>
+                <div class="buttons">
+                <a href="/edit/<%= post.id %>" name="viewPost">Edit Post</a>
+
+                <a href="/delete/<%= post.id %>" >Delete Post</a>
+                </div>
+
+                    <% } else{ 
+                        
+                        return 0;
+
+                     } %>
+                            
+                       
+
+            </div>
+        <% }) %>
+    <% } else { %>
+        <p>No posts found.</p>
+    <% } %>
+
+    <div id="postModal" class="modal" aria-hidden="true">
+        <div class="modal-content">
+            <button class="close-btn" type="button" aria-label="Close">&times;</button>
+            <h2 id="modalTitle"></h2>
+            <p id="modalDescription"></p>
+            <p id="modalEmail"></p>
+            <div id="modalMessage"></div>
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById('postModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalDescription = document.getElementById('modalDescription');
+        const modalEmail = document.getElementById('modalEmail');
+        const modalMessage = document.getElementById('modalMessage');
+        const closeBtn = document.querySelector('.close-btn');
+
+        document.querySelectorAll('.previewBtn').forEach(button => {
+            button.addEventListener('click', () => {
+                const card = button.closest('.card');
+                if (!card) return;
+
+                modalTitle.textContent = card.dataset.title || 'Untitled post';
+                modalDescription.textContent = card.dataset.description || '';
+                modalEmail.textContent = card.dataset.email ? `Submitted by: ${card.dataset.email}` : '';
+                modalMessage.textContent = card.dataset.message || '';
+
+                modal.classList.add('open');
+                modal.setAttribute('aria-hidden', 'false');
+            });
+        });
+
+        const closeModal = () => {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+        };
+
+        closeBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', event => {
+            if (event.target === modal) closeModal();
+        });
+    </script>
+</body>
+</html>
